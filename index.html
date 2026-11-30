@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ApexBreakEight — True Next-Level 8-bar Loop Breaker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #eee; margin: 16px; max-width: 980px; }
+button { padding: 10px 16px; margin: 4px; background: #1a1a1a; color: #fff; border: 1px solid #444; cursor: pointer; border-radius: 4px; }
+button:hover { background: #2a2a2a; }
+button.active { background: #2563eb; }
+input, select { padding: 6px; margin: 4px; background: #111; color: #eee; border: 1px solid #333; border-radius: 3px; }
+#status { margin: 12px 0; padding: 8px; background: #1a1a1a; border-radius: 4px; min-height: 1.2em; }
+#playhead { height: 6px; background: #22c55e; width: 0%; border-radius: 3px; transition: width 0.05s linear; }
+.chairs { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+.chair { padding: 8px 12px; background: #111; border-radius: 4px; }
+.note { font-size: 0.85em; color: #999; margin-top: 20px; }
+#tap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; font-size: 1.4em; cursor: pointer; z-index: 100; text-align: center; }
+</style>
+</head>
+<body>
+<div id="tap-overlay">Tap to start audio<br><small>iOS: silent switch mutes Web Audio</small></div>
+<h1>ApexBreakEight</h1>
+<p>True next-level 8-bar loop breaker. Your BPM, key, and 4-chord progression drive the voicing. Live recipe switches (Pocket / Gap / Fill / Slam). Full WorkinWithAI Audio Engine ship-gate: audio-clock lookahead, live mutable state, exact OfflineAudioContext folded-tail 48 kHz 24-bit stereo WAV + multi-track MIDI.</p>
+<div id="status">Tap to start…</div>
+<div>
+  <label>BPM (60-180): <input id="bpm" type="number" min="60" max="180" value="92"></label>
+  <label>Key: <select id="key">
+    <option value="0">C</option><option value="1">C#</option><option value="2">D</option>
+    <option value="3">D#</option><option value="4">E</option><option value="5">F</option>
+    <option value="6">F#</option><option value="7">G</option><option value="8">G#</option>
+    <option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+  </select></label>
+  <label>Chords (4): <input id="chords" type="text" value="Am F C G" style="width:160px"></label>
+  <label>Bars: <select id="bars"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></label>
+</div>
+<div class="recipe-btns">
+  <button class="active" data-recipe="pocket">Pocket</button>
+  <button data-recipe="gap">Gap</button>
+  <button data-recipe="fill">Fill</button>
+  <button data-recipe="slam">Slam</button>
+</div>
+<div class="chairs">
+  <label class="chair"><input type="checkbox" id="mute-drums" checked> Drums</label>
+  <label class="chair"><input type="checkbox" id="mute-bass" checked> Bass</label>
+  <label class="chair"><input type="checkbox" id="mute-piano" checked> Piano</label>
+</div>
+<div>
+  <button id="play">Play</button>
+  <button id="stop">Stop</button>
+  <button id="export-wav">Export WAV (folded)</button>
+  <button id="export-tail">Export WAV (with tail)</button>
+  <button id="export-midi">Export MIDI</button>
+</div>
+<div style="margin:10px 0; background:#222; height:8px; border-radius:4px; position:relative;">
+  <div id="playhead"></div>
+</div>
+<div class="note">
+  Honest procedural voices (kick/snare/hihat oscillators+noise, synth-bass, synth-piano). Production should pin real CC0 samples under /public/samples/ or @sha. Peak limited ≤ −1 dBFS. Free. Open source.
+</div>
+<script src="app.js"></script>
+</body>
+</html>
